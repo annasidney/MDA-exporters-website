@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cellipse cx='16' cy='16' rx='10' ry='15' fill='%235E4736'/%3E%3C/svg%3E">
+<title>MDA EXPORTERS LLP — Home Textile Archive &amp; Export</title>
+<meta name="description" content="MDA EXPORTERS LLP is an India-based home textile sourcing and export company that sources from independent manufacturers and suppliers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --page: #f7f3ef;
+    --page-deep: #efe8e1;
+    --oval: #e6d6cb;
+    --umber: #5e4736;
+    --umber-dark: #433225;
+    --clay: #c8b2a4;
+    --ink: #241b15;
+    --ink-soft: #4e4138;
+    --muted: #6c5f55;
+    --font-serif: "Cinzel", Georgia, serif;
+    --font-sans: "Hanken Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; background: var(--page); color: var(--ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+  button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--umber); outline-offset: 3px; }
+
+  /* Floating Header */
+  header {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 40; height: 76px;
+    padding: 0 40px; display: flex; align-items: center; justify-content: space-between;
+    background: linear-gradient(to bottom, rgba(247,243,239,0.96), rgba(247,243,239,0.72), transparent);
+  }
+  .brand { font-family: var(--font-serif); font-size: 15px; font-weight: 500; letter-spacing: 0.25em; text-transform: uppercase; color: var(--ink); white-space: nowrap; }
+  .nav { display: flex; align-items: center; gap: 32px; }
+  .nav-link { font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); padding: 6px 0; border-bottom: 1px solid transparent; }
+  .nav-link.active, .nav-link:hover { color: var(--ink); border-bottom-color: var(--umber); }
+  .pill-btn {
+    height: 38px; padding: 0 22px; border-radius: 99px; background: var(--umber); color: var(--page);
+    font-size: 11px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; white-space: nowrap;
+  }
+  .pill-btn:hover { background: var(--umber-dark); }
+  .pill-btn-outline {
+    height: 44px; padding: 0 24px; border-radius: 99px; border: 1px solid var(--ink); color: var(--ink);
+    font-size: 12px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase;
+  }
+  .pill-btn-outline:hover { background: var(--ink); color: var(--page); }
+  .mob-toggle { display: none; height: 38px; padding: 0 16px; border-radius: 99px; border: 1px solid var(--clay); font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; }
+  .mob-drawer { display: none; position: fixed; inset: 76px 0 auto 0; z-index: 39; background: var(--page); border-top: 1px solid var(--clay); border-bottom: 1px solid var(--clay); padding: 20px 24px 28px; flex-direction: column; gap: 10px; }
+  .mob-drawer.open { display: flex; }
+  .mob-drawer button { text-align: left; padding: 12px 0; border-bottom: 1px solid var(--oval); font-size: 14px; letter-spacing: 0.18em; text-transform: uppercase; }
+  .mob-drawer .pill-btn { text-align: center; margin-top: 10px; border-bottom: 0; height: 46px; }
+
+  /* Home Wheel Stage */
+  .stage { position: relative; width: 100%; height: 100svh; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; user-select: none; }
+  .split-line { position: absolute; inset: 50% 40px auto 40px; height: 1px; pointer-events: none; display: flex; justify-content: space-between; transform: translateY(-50%); }
+  .split-line i { display: block; height: 1px; width: calc(50% - 245px); background: rgba(36,27,21,0.35); }
+  .wheel-box { position: relative; width: 100%; max-width: 720px; height: 360px; display: flex; align-items: center; justify-content: center; }
+  .wheel-item {
+    position: absolute; top: 50%; left: 50%; font-family: var(--font-serif);
+    font-size: clamp(1.7rem, 4.1vw, 3.6rem); letter-spacing: 0.04em; white-space: nowrap;
+    transition: transform 620ms cubic-bezier(0.22,1,0.36,1), opacity 460ms ease;
+    padding: 8px 16px;
+  }
+  .wheel-item.active { color: var(--umber); font-weight: 500; }
+  .wheel-item:not(.active) { color: #8e7a6b; }
+  .pair-left, .pair-right { position: absolute; top: 50%; width: 255px; transform: translateY(-50%); z-index: 5; transition: transform 700ms cubic-bezier(0.22,1,0.36,1); }
+  .pair-left { left: 6%; }
+  .pair-right { right: 6%; }
+
+  /* 3D Flipping Oval Medallion */
+  .ov-btn { width: 100%; display: block; }
+  .ov-wrap { position: relative; width: 100%; aspect-ratio: 2/3; perspective: 1200px; }
+  .ov-arc { position: absolute; inset: -11%; width: 122%; height: 122%; pointer-events: none; overflow: visible; z-index: 4; }
+  .ov-arc text { font-family: var(--font-serif); font-size: 15px; fill: var(--umber); letter-spacing: 0.1em; opacity: 0; transition: opacity 360ms ease; }
+  .ov-disc { position: relative; width: 100%; height: 100%; border-radius: 50%; transform-style: preserve-3d; transition: transform 640ms cubic-bezier(0.22,1,0.36,1); box-shadow: 0 14px 36px -22px rgba(36,27,21,0.35); }
+  .ov-face { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; background: var(--oval); border: 1px solid #d6c5b8; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+  .ov-face img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .ov-back { transform: rotateY(180deg); }
+  .ov-back-scrim { position: absolute; inset: 0; background: linear-gradient(to top, rgba(36,27,21,0.78), rgba(36,27,21,0.18)); display: flex; flex-direction: column; align-items: center; justify-content: flex-end; text-align: center; padding: 0 20px 38px; color: var(--page); }
+  .ov-back-scrim strong { font-family: var(--font-serif); font-weight: 500; font-size: 15px; letter-spacing: 0.05em; }
+  .ov-back-scrim span { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--oval); margin-top: 4px; }
+  .ov-btn:hover .ov-disc, .ov-btn.flipped .ov-disc, .ov-wrap.always-flip .ov-disc { transform: rotateY(180deg); }
+  .ov-btn:hover .ov-arc text, .ov-btn.flipped .ov-arc text, .ov-wrap.always-arc .ov-arc text { opacity: 1; }
+  .ov-cap { margin-top: 14px; text-align: center; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; }
+  .ov-cap small { display: block; font-size: 12px; letter-spacing: 0.02em; text-transform: none; color: var(--muted); margin-top: 2px; }
+
+  /* Floating Bottom Gliding Pill Bar */
+  .filter-bar {
+    position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%); z-index: 30;
+    display: flex; align-items: center; gap: 4px; background: rgba(247,243,239,0.9); backdrop-filter: blur(6px);
+    padding: 4px 6px; border-radius: 99px; border: 1px solid var(--oval);
+  }
+  .pill-slider { position: absolute; top: 4px; bottom: 4px; left: 0; border-radius: 99px; border: 1px solid var(--ink); pointer-events: none; transition: transform 480ms cubic-bezier(0.66,0,0,1), width 480ms cubic-bezier(0.66,0,0,1); }
+  .filter-bar button { position: relative; z-index: 1; height: 36px; padding: 0 18px; border-radius: 99px; font-size: 11px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; }
+
+  .hint-left, .hint-right { position: fixed; bottom: 30px; z-index: 20; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
+  .hint-left { left: 40px; } .hint-right { right: 40px; }
+  .step-controls { display: flex; align-items: center; gap: 12px; margin-top: 14px; }
+  .round-btn { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--clay); color: var(--umber); display: inline-flex; align-items: center; justify-content: center; }
+  .round-btn:hover { background: var(--oval); }
+
+  /* Inner Views */
+  .view-wrap { max-width: 1280px; margin: 0 auto; padding: 100px 40px 120px; animation: curtainUp 650ms cubic-bezier(0.56,0.18,0.1,0.88) both; }
+  @keyframes curtainUp { from { clip-path: inset(100% 0 0 0); opacity: 0.7; } to { clip-path: inset(0 0 0 0); opacity: 1; } }
+  .rule-top { border-top: 1px solid rgba(36,27,21,0.25); padding-top: 44px; }
+  .gal-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 56px 36px; margin-top: 48px; align-items: start; }
+  .gal-grid > div:nth-child(even) { margin-top: 48px; }
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+  .sticky-ov { position: sticky; top: 96px; display: flex; flex-direction: column; align-items: center; }
+  .sticky-ov .ov-box { width: min(390px, 100%); }
+  .spec-list { border-top: 1px solid #d6c5b8; border-bottom: 1px solid #d6c5b8; margin-top: 28px; }
+  .spec-row { display: grid; grid-template-columns: 160px 1fr; gap: 12px; padding: 14px 0; border-bottom: 1px solid #e6d6cb; font-size: 15px; }
+  .spec-row:last-child { border-bottom: 0; }
+  .spec-row dt { font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--umber); padding-top: 2px; }
+  .spec-row dd { color: var(--muted); }
+  .spec-row dd.ink { color: var(--ink); }
+  .thumbs { display: flex; flex-wrap: wrap; gap: 12px; margin: 28px 0; }
+  .thumbs button { width: 52px; height: 74px; border-radius: 50%; overflow: hidden; background: var(--oval); opacity: 0.72; }
+  .thumbs button.sel { opacity: 1; box-shadow: 0 0 0 2px var(--page), 0 0 0 4px var(--ink); }
+  .thumbs img { width: 100%; height: 100%; object-fit: cover; }
+
+  .panel { background: var(--page-deep); border: 1px solid #d6c5b8; padding: 36px; }
+  label { display: block; font-size: 11px; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 6px; }
+  input, select, textarea { width: 100%; min-height: 46px; padding: 10px 14px; background: var(--page); border: 1px solid var(--clay); font-family: inherit; font-size: 16px; color: var(--ink); margin-bottom: 18px; }
+  textarea { min-height: 120px; resize: vertical; }
+  .form-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+  @media (max-width: 960px) {
+    .pair-left, .pair-right, .hint-left, .hint-right { display: none; }
+    .split-line i { width: calc(50% - 145px); }
+    .gal-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .gal-grid > div:nth-child(even) { margin-top: 24px; }
+    .split { grid-template-columns: 1fr; }
+    .sticky-ov { position: static; order: -1; }
+  }
+  @media (max-width: 680px) {
+    header { padding: 0 20px; }
+    .nav { display: none; }
+    .mob-toggle { display: inline-flex; align-items: center; }
+    .view-wrap { padding: 92px 20px 110px; }
+    .form-2, .spec-row { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <button class="brand" type="button" onclick="go('home')">MDA EXPORTERS LLP</button>
+  <nav class="nav" aria-label="Primary">
+    <button class="nav-link" data-nav="home" type="button" onclick="go('home')">Archive</button>
+    <button class="nav-link" data-nav="collections" type="button" onclick="go('collections')">Collections</button>
+    <button class="nav-link" data-nav="about" type="button" onclick="go('about')">About</button>
+    <button class="pill-btn" type="button" onclick="openForm('quote')">Request a Quote</button>
+  </nav>
+  <button class="mob-toggle" type="button" onclick="toggleDrawer()">Menu</button>
+</header>
+
+<div id="drawer" class="mob-drawer">
+  <button type="button" onclick="go('home')">Archive</button>
+  <button type="button" onclick="go('collections')">Collections</button>
+  <button type="button" onclick="go('about')">About</button>
+  <button class="pill-btn" type="button" onclick="openForm('quote')">Request a Quote</button>
+</div>
+
+<div id="app"></div>
+
+<script>
+/* =====================================================================
+   EASY-TO-REPLACE CONFIGURATION
+   Edit image paths, placeholder contact details, or product notes here.
+   ===================================================================== */
+const SITE_CONFIG = {
+  companyName: "MDA EXPORTERS LLP",
+  businessModel: "MDA EXPORTERS LLP is an India-based sourcing and export company. We source home textiles from independent manufacturers and suppliers across India and coordinate exports to international buyers. We do not own or operate factories.",
+  contact: {
+    email: "[Placeholder: exports@mdaexporters-example.com]",
+    phone: "[Placeholder: +91 XXXXX XXXXX]",
+    whatsapp: "[Placeholder: +91 XXXXX XXXXX]",
+    address1: "[Placeholder: Registered office street address]",
+    address2: "[Placeholder: City, State, PIN Code, India]",
+    llpin: "[Placeholder: LLP Identification Number (LLPIN)]",
+    hours: "[Placeholder: Business days and hours, IST]",
+    port: "[Placeholder: Preferred port(s) of dispatch, India]"
+  },
+  images: {
+    hero: "/src/assets/images/hero_textiles_editorial_1798387582336.jpg",
+    kitchen: "/src/assets/images/collection_kitchen_linen_1798387582788.jpg",
+    home: "/src/assets/images/collection_home_linen_1798387583928.jpg",
+    cushions: "/src/assets/images/collection_cushion_covers_1798387585503.jpg",
+    cottonBags: "/src/assets/images/collection_cotton_bags_1798387584033.jpg",
+    toteBags: "/src/assets/images/collection_cotton_tote_bags_1798387584991.jpg"
+  }
+};
+
+const PIECES = [
+  { id:"kitchen-towels", code:"KL-01", col:"KITCHEN LINEN", fam:"linen", name:"Waffle & Flat-Weave Kitchen Towels", img:SITE_CONFIG.images.kitchen, fp:"50% 50%", fs:1.08, bp:"60% 38%", bs:1.95, bc:"Waffle & Stripe Weave", summary:"Woven flat-weave and waffle-weave towels sourced for everyday kitchen use, private retail programmes, and wholesale assortment packs." },
+  { id:"table-napkins", code:"KL-02", col:"KITCHEN LINEN", fam:"linen", name:"Dining & Table Napkins", img:SITE_CONFIG.images.hero, fp:"36% 62%", fs:1.25, bp:"76% 60%", bs:1.9, bc:"Selvedge & Striped Bolt", summary:"Cloth napkins with clean hemmed or selvedge edges, sourced through partner weaving workshops to coordinate with dining ranges." },
+  { id:"table-runners", code:"HL-01", col:"HOME LINEN", fam:"linen", name:"Draped Table Runners", img:SITE_CONFIG.images.home, fp:"68% 62%", fs:1.15, bp:"70% 80%", bs:1.9, bc:"Woven Border & Fringe", summary:"Softly draped woven table runners and tablecloths sourced from independent Indian suppliers for everyday dining collections." },
+  { id:"placemats", code:"HL-02", col:"HOME LINEN", fam:"linen", name:"Woven Placemats & Throws", img:SITE_CONFIG.images.home, fp:"28% 50%", fs:1.25, bp:"46% 62%", bs:2.0, bc:"Structured Surface", summary:"Textured woven placemats and lightweight household linen fabrics sourced to pair across seasonal home interiors." },
+  { id:"slub-cushions", code:"CC-01", col:"CUSHION COVERS", fam:"cushions", name:"Slub-Weave Cushion Covers", img:SITE_CONFIG.images.cushions, fp:"26% 56%", fs:1.38, bp:"50% 54%", bs:1.75, bc:"Soft Slub Texture", summary:"Understated cotton and linen cushion covers offering organic woven grain for retail and interior wholesale programmes." },
+  { id:"piped-cushions", code:"CC-02", col:"CUSHION COVERS", fam:"cushions", name:"Piped Linen Cushion Covers", img:SITE_CONFIG.images.cushions, fp:"78% 56%", fs:1.4, bp:"66% 42%", bs:2.1, bc:"Contrast Piped Edge", summary:"Tailored decorative cushion covers featuring contrast piped borders, sourced to your colour brief without fillers." },
+  { id:"drawstring-bags", code:"CB-01", col:"COTTON BAGS", fam:"bags", name:"Drawstring Cotton Bags", img:SITE_CONFIG.images.cottonBags, fp:"36% 52%", fs:1.22, bp:"46% 36%", bs:1.9, bc:"Braided Cotton Cord", summary:"Reusable unbleached cotton drawstring bags with braided or flat cord closures for packaging and wholesale distribution." },
+  { id:"pouches", code:"CB-02", col:"COTTON BAGS", fam:"bags", name:"Woven Storage Pouches", img:SITE_CONFIG.images.cottonBags, fp:"76% 68%", fs:1.65, bp:"72% 72%", bs:2.3, bc:"Woven Zip Pouch", summary:"Compact woven cotton pouches sourced for everyday accessories, travel organisation, and specialty retail." },
+  { id:"canvas-tote", code:"CT-01", col:"TOTE BAGS", fam:"bags", name:"Everyday Canvas Tote Bag", img:SITE_CONFIG.images.toteBags, fp:"28% 52%", fs:1.25, bp:"28% 48%", bs:1.95, bc:"Reinforced Webbing", summary:"Classic flat-profile cotton canvas tote with shoulder-length straps and clean reinforced seam stitching." },
+  { id:"gusseted-tote", code:"CT-02", col:"TOTE BAGS", fam:"bags", name:"Gusseted Heavy Cotton Tote", img:SITE_CONFIG.images.toteBags, fp:"74% 64%", fs:1.38, bp:"62% 52%", bs:2.0, bc:"Box Gusset & Bartack", summary:"Roomy box-gusset cotton tote bag built with expanded base depth and reinforced stress points." }
+];
+
+const CHAPTERS = [
+  { id:"KITCHEN LINEN", sub:"Tea towels, waffle towels & napkins", l:0, r:1, fam:"linen" },
+  { id:"HOME LINEN", sub:"Table runners & woven placemats", l:2, r:3, fam:"linen" },
+  { id:"CUSHION COVERS", sub:"Slub-weave & piped covers", l:4, r:5, fam:"cushions" },
+  { id:"COTTON BAGS", sub:"Drawstring sacks & pouches", l:6, r:7, fam:"bags" },
+  { id:"TOTE BAGS", sub:"Everyday canvas & gusseted totes", l:8, r:9, fam:"bags" }
+];
+
+const S = { page:"home", idx:2, fam:"all", pieceId:PIECES[0].id, macro:false, req:"quote", preCol:"", prePiece:"", submitted:null };
+const esc = t => String(t||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+
+function ovalHTML(p, opts={}) {
+  const pid = "p" + p.id + Math.random().toString(36).slice(2,5);
+  return `
+    <div class="ov-btn" onclick="${opts.noClick ? "" : `openPiece('${p.id}')`}" role="button" tabindex="${opts.noClick ? -1 : 0}">
+      <div class="ov-wrap ${opts.alwaysArc ? "always-arc":""} ${opts.alwaysFlip ? "always-flip":""}">
+        <svg class="ov-arc" viewBox="0 0 320 450" aria-hidden="true">
+          <defs><path id="${pid}" d="M 2 225 A 158 223 0 1 1 318 225 A 158 223 0 1 1 2 225"/></defs>
+          <text><textPath href="#${pid}" startOffset="25%" text-anchor="middle">${esc(p.name.toUpperCase())}</textPath></text>
+        </svg>
+        <div class="ov-disc">
+          <div class="ov-face"><img src="${p.img}" alt="${esc(p.name)}" style="object-position:${p.fp};transform:scale(${p.fs});"></div>
+          <div class="ov-face ov-back">
+            <img src="${p.img}" alt="" style="object-position:${p.bp};transform:scale(${p.bs});">
+            <div class="ov-back-scrim"><strong>${esc(p.bc)}</strong><span>${p.code}</span></div>
+          </div>
+        </div>
+      </div>
+      ${opts.hideCap ? "" : `<div class="ov-cap">${p.code}<small>${esc(p.name)}</small></div>`}
+    </div>`;
+}
+
+function toggleDrawer(force) {
+  const d = document.getElementById("drawer");
+  d.classList.toggle("open", force === false ? false : undefined);
+}
+function go(page) { S.page = page; toggleDrawer(false); render(); window.scrollTo(0,0); }
+function openPiece(id) { S.pieceId = id; S.macro = false; go("product"); }
+function setFam(f) { S.fam = f; if (S.page === "home" && f !== "all") { const k = CHAPTERS.findIndex(c => c.fam === f); if (k >= 0) S.idx = k; go("collections"); } else render(); }
+function step(d) { S.idx = Math.max(0, Math.min(CHAPTERS.length - 1, S.idx + d)); render(); }
+function openForm(type, col, piece) { S.req = type||"quote"; S.preCol = col||""; S.prePiece = piece||""; S.submitted = null; go("contact"); }
+
+function pillBar() {
+  return `<div class="filter-bar" role="group" aria-label="Filter"><div class="pill-slider" id="ps"></div>
+    ${["all","linen","cushions","bags"].map(f => `<button type="button" data-f="${f}" onclick="setFam('${f}')">${f.toUpperCase()}</button>`).join("")}
+  </div>`;
+}
+
+function positionPill() {
+  const active = document.querySelector(`.filter-bar [data-f="${S.fam}"]`);
+  const slider = document.getElementById("ps");
+  if (active && slider) {
+    slider.style.transform = `translateX(${active.offsetLeft}px)`;
+    slider.style.width = `${active.offsetWidth}px`;
+  }
+}
+
+function renderHome() {
+  const ch = CHAPTERS[S.idx];
+  const words = CHAPTERS.map((c,i) => {
+    const off = i - S.idx, op = Math.abs(off)===0 ? 1 : Math.abs(off)===1 ? 0.3 : 0.12;
+    return `<button class="wheel-item ${off===0?"active":""}" type="button" style="transform:translate(-50%,calc(-50% + ${off*78}px)) scale(${off===0?1:0.88});opacity:${op};" onclick="${off===0?"go('collections')":`S.idx=${i};render()`}">${c.id}</button>`;
+  }).join("");
+  return `
+    <main class="stage">
+      <div class="split-line" aria-hidden="true"><i></i><i></i></div>
+      <div class="pair-left" style="transform:translateY(calc(-50% + ${(S.idx-2)*14}px))">${ovalHTML(PIECES[ch.l])}</div>
+      <div class="pair-right" style="transform:translateY(calc(-50% + ${(2-S.idx)*14}px))">${ovalHTML(PIECES[ch.r])}</div>
+      <div class="wheel-box">${words}</div>
+      <p style="font-size:12px;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted);margin-top:8px;">0${S.idx+1} &middot; ${esc(ch.sub)}</p>
+      <div class="step-controls">
+        <button class="round-btn" type="button" onclick="step(-1)" aria-label="Previous">&#9650;</button>
+        <button class="pill-btn-outline" style="height:38px;padding:0 20px;font-size:11px;" type="button" onclick="go('collections')">Explore ${ch.id}</button>
+        <button class="round-btn" type="button" onclick="step(1)" aria-label="Next">&#9660;</button>
+      </div>
+      <span class="hint-left">India-Based Sourcing &middot; No Owned Factories</span>
+      <span class="hint-right">Scroll or Hover Ovals</span>
+      ${pillBar()}
+    </main>`;
+}
+
+function renderCollections() {
+  const list = S.fam === "all" ? PIECES : PIECES.filter(p => p.fam === S.fam);
+  return `
+    <main class="view-wrap"><div class="rule-top">
+      <div style="text-align:center;">
+        <p style="font-size:11px;letter-spacing:0.22em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;">Sourcing Archive &middot; Trade Enquiries Only</p>
+        <h1 style="font-family:var(--font-serif);font-size:clamp(2rem,3.6vw,3rem);color:var(--umber);font-weight:500;">${S.fam==="all"?"All Collections":S.fam.toUpperCase()}</h1>
+      </div>
+      <div class="gal-grid">${list.map(p => `<div>${ovalHTML(p)}</div>`).join("")}</div>
+    </div>${pillBar()}</main>`;
+}
+
+function renderProduct() {
+  const p = PIECES.find(x => x.id === S.pieceId) || PIECES[0];
+  return `
+    <main class="view-wrap"><div class="split">
+      <div>
+        <button class="nav-link" type="button" onclick="go('collections')">&larr; ${p.col} &middot; ${p.code}</button>
+        <h1 style="font-family:var(--font-serif);font-size:clamp(1.9rem,3.2vw,2.8rem);font-weight:500;margin:20px 0 10px;">${esc(p.name)}</h1>
+        <p style="font-size:12px;letter-spacing:0.16em;text-transform:uppercase;color:var(--muted);margin-bottom:24px;">Trade Quote Only &middot; No Online Pricing</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:28px;">
+          <button class="pill-btn" style="height:46px;padding:0 26px;" type="button" onclick="openForm('quote','${p.col}','${esc(p.name)}')">Request a Quote</button>
+          <button class="pill-btn-outline" type="button" onclick="openForm('enquiry','${p.col}','${esc(p.name)}')">Send an Enquiry</button>
+        </div>
+        <p style="font-size:17px;line-height:1.7;color:var(--ink-soft);margin-bottom:22px;">${esc(p.summary)}</p>
+        <div style="display:flex;gap:10px;margin-bottom:10px;">
+          <button class="${!S.macro?"pill-btn":"pill-btn-outline"}" style="height:36px;padding:0 18px;font-size:11px;" type="button" onclick="S.macro=false;render()">Full Piece</button>
+          <button class="${S.macro?"pill-btn":"pill-btn-outline"}" style="height:36px;padding:0 18px;font-size:11px;" type="button" onclick="S.macro=true;render()">Weave Close-Up</button>
+        </div>
+        <div class="thumbs">${PIECES.map(x => `<button type="button" class="${x.id===p.id?"sel":""}" onclick="openPiece('${x.id}')" aria-label="${esc(x.name)}"><img src="${x.img}" alt="" style="object-position:${x.fp};transform:scale(${x.fs});"></button>`).join("")}</div>
+        <dl class="spec-list">
+          <div class="spec-row"><dt>Collection</dt><dd class="ink">${p.col}</dd></div>
+          <div class="spec-row"><dt>Materials</dt><dd>[Placeholder: Confirmed upon enquiry]</dd></div>
+          <div class="spec-row"><dt>Dimensions</dt><dd>[Placeholder: Standard or custom]</dd></div>
+          <div class="spec-row"><dt>MOQ</dt><dd>[To be confirmed upon enquiry]</dd></div>
+          <div class="spec-row"><dt>Lead Time</dt><dd>[To be confirmed upon enquiry]</dd></div>
+          <div class="spec-row"><dt>Certifications</dt><dd>[Placeholder: Supplier docs if applicable]</dd></div>
+        </dl>
+      </div>
+      <div class="sticky-ov"><div class="ov-box">${ovalHTML(p,{noClick:true,alwaysArc:true,hideCap:true,alwaysFlip:S.macro})}</div></div>
+    </div></main>`;
+}
+
+function renderAbout() {
+  const c = SITE_CONFIG.contact;
+  return `
+    <main class="view-wrap"><div class="rule-top">
+      <div class="split" style="align-items:center;margin-bottom:64px;">
+        <div>
+          <p style="font-size:11px;letter-spacing:0.22em;text-transform:uppercase;color:var(--muted);margin-bottom:14px;">About &middot; India</p>
+          <h1 style="font-family:var(--font-serif);font-size:clamp(2rem,3.6vw,3.1rem);color:var(--umber);font-weight:500;margin-bottom:20px;">Sourced in India. Exported with care.</h1>
+          <p style="font-size:17px;line-height:1.72;color:var(--ink-soft);margin-bottom:24px;">${esc(SITE_CONFIG.businessModel)}</p>
+          <button class="pill-btn" style="height:46px;padding:0 28px;" type="button" onclick="openForm('quote')">Request a Quote</button>
+        </div>
+        <div style="aspect-ratio:4/3;border-radius:50%;overflow:hidden;border:1px solid #d6c5b8;background:var(--oval);">
+          <img src="${SITE_CONFIG.images.hero}" alt="Home textiles" style="width:100%;height:100%;object-fit:cover;">
+        </div>
+      </div>
+      <dl class="spec-list">
+        <div class="spec-row"><dt>Legal Name</dt><dd class="ink">${SITE_CONFIG.companyName}</dd></div>
+        <div class="spec-row"><dt>Business Model</dt><dd class="ink">Home textile sourcing &amp; export (does not own factories)</dd></div>
+        <div class="spec-row"><dt>LLP ID</dt><dd>${esc(c.llpin)}</dd></div>
+        <div class="spec-row"><dt>Email</dt><dd>${esc(c.email)}</dd></div>
+        <div class="spec-row"><dt>Phone</dt><dd>${esc(c.phone)}</dd></div>
+        <div class="spec-row"><dt>Address</dt><dd>${esc(c.address1)}, ${esc(c.address2)}</dd></div>
+      </dl>
+    </div></main>`;
+}
+
+function submitEnquiry(e) {
+  e.preventDefault();
+  const f = e.target;
+  if (!f.name.value.trim() || !f.email.value.trim() || !f.country.value.trim() || !f.msg.value.trim()) {
+    alert("Please complete name, email, country, and message.");
+    return;
+  }
+  S.submitted = { type: S.req==="quote"?"Request a Quote":"Send an Enquiry", name:f.name.value.trim(), email:f.email.value.trim(), country:f.country.value.trim(), col:f.col.value, msg:f.msg.value.trim() };
+  render();
+}
+
+function renderContact() {
+  const c = SITE_CONFIG.contact;
+  const box = S.submitted ? `
+    <div class="panel">
+      <h2 style="font-family:var(--font-serif);font-size:1.8rem;margin-bottom:10px;">Enquiry Prepared</h2>
+      <p style="margin-bottom:18px;color:var(--ink-soft);">Thank you, ${esc(S.submitted.name)}. Copy these details to send via email once your live address is set.</p>
+      <dl class="spec-list">
+        <div class="spec-row"><dt>Type</dt><dd class="ink">${esc(S.submitted.type)}</dd></div>
+        <div class="spec-row"><dt>Name</dt><dd class="ink">${esc(S.submitted.name)}</dd></div>
+        <div class="spec-row"><dt>Email</dt><dd class="ink">${esc(S.submitted.email)}</dd></div>
+        <div class="spec-row"><dt>Country</dt><dd class="ink">${esc(S.submitted.country)}</dd></div>
+        <div class="spec-row"><dt>Message</dt><dd class="ink">${esc(S.submitted.msg)}</dd></div>
+      </dl>
+      <button class="pill-btn" style="margin-top:20px;height:44px;padding:0 24px;" type="button" onclick="openForm('quote')">New Message</button>
+    </div>` : `
+    <form class="panel" onsubmit="submitEnquiry(event)">
+      <div style="display:flex;gap:10px;margin-bottom:20px;">
+        <button type="button" class="${S.req==='quote'?'pill-btn':'pill-btn-outline'}" style="height:40px;padding:0 20px;font-size:11px;" onclick="S.req='quote';render()">Request a Quote</button>
+        <button type="button" class="${S.req==='enquiry'?'pill-btn':'pill-btn-outline'}" style="height:40px;padding:0 20px;font-size:11px;" onclick="S.req='enquiry';render()">Send an Enquiry</button>
+      </div>
+      <label for="f-name">Full Name *</label><input id="f-name" name="name" required placeholder="Your name">
+      <div class="form-2">
+        <div><label for="f-email">Email *</label><input id="f-email" name="email" type="email" required placeholder="name@company.com"></div>
+        <div><label for="f-country">Country *</label><input id="f-country" name="country" required placeholder="e.g. Germany"></div>
+      </div>
+      <label for="f-col">Collection</label>
+      <select id="f-col" name="col"><option value="">General enquiry</option>${CHAPTERS.map(ch=>`<option ${S.preCol===ch.id?"selected":""}>${ch.id}</option>`).join("")}</select>
+      <label for="f-msg">Message *</label><textarea id="f-msg" name="msg" required placeholder="Dimensions, colours, packaging, or questions."></textarea>
+      <button class="pill-btn" style="height:48px;padding:0 32px;" type="submit">${S.req==='quote'?'Submit Quote Request':'Send Enquiry'}</button>
+    </form>`;
+
+  return `
+    <main class="view-wrap"><div class="rule-top">
+      <h1 style="font-family:var(--font-serif);font-size:clamp(2rem,3.6vw,3rem);color:var(--umber);font-weight:500;margin-bottom:10px;">Request a Quote or Send an Enquiry</h1>
+      <p style="color:var(--ink-soft);margin-bottom:36px;">No prices, cart, or accounts. Placeholder contact details can be edited in SITE_CONFIG.</p>
+      <div class="split">${box}
+        <dl class="spec-list" style="margin-top:0;">
+          <div class="spec-row"><dt>Email</dt><dd>${esc(c.email)}</dd></div>
+          <div class="spec-row"><dt>Phone</dt><dd>${esc(c.phone)}</dd></div>
+          <div class="spec-row"><dt>WhatsApp</dt><dd>${esc(c.whatsapp)}</dd></div>
+          <div class="spec-row"><dt>Address</dt><dd>${esc(c.address1)}<br>${esc(c.address2)}</dd></div>
+          <div class="spec-row"><dt>Hours</dt><dd>${esc(c.hours)}</dd></div>
+          <div class="spec-row"><dt>Port</dt><dd>${esc(c.port)}</dd></div>
+        </dl>
+      </div>
+    </div></main>`;
+}
+
+function render() {
+  const app = document.getElementById("app");
+  if (S.page === "collections") app.innerHTML = renderCollections();
+  else if (S.page === "product") app.innerHTML = renderProduct();
+  else if (S.page === "about") app.innerHTML = renderAbout();
+  else if (S.page === "contact") app.innerHTML = renderContact();
+  else app.innerHTML = renderHome();
+
+  document.querySelectorAll(".nav-link").forEach(el => {
+    const n = el.dataset.nav;
+    el.classList.toggle("active", n === S.page || (n === "collections" && S.page === "product"));
+  });
+  setTimeout(positionPill, 10);
+}
+
+/* Wheel stepping on Home + smooth ring cursor */
+let lastW = 0;
+window.addEventListener("wheel", e => {
+  if (S.page !== "home") return;
+  if (Math.abs(e.deltaY) < 12) return;
+  const now = performance.now();
+  if (now - lastW < 420) return;
+  lastW = now;
+  step(e.deltaY > 0 ? 1 : -1);
+}, { passive: true });
+window.addEventListener("keydown", e => {
+  if (S.page !== "home") return;
+  if (e.key === "ArrowDown") step(1);
+  if (e.key === "ArrowUp") step(-1);
+});
+window.addEventListener("resize", positionPill);
+
+render();
+</script>
+</body>
+</html>
