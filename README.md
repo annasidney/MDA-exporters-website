@@ -23,7 +23,7 @@ Any static host works. To preview it on your computer:
 python -m http.server 8000
 ```
 
-Open http://localhost:8000. Without the server, the form prepares an email for the buyer to send.
+Open http://localhost:8000. Without the server, the form emails each enquiry to the address in `assets/config.js` once a [Web3Forms](https://web3forms.com) access key made for that inbox is added as `formKey`. The key is designed to be public. Without a key, or if sending fails, the buyer gets the text to email themselves.
 
 ## Run it with the enquiry dashboard
 
