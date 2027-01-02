@@ -160,7 +160,9 @@ addEventListener('keydown', e => e.key === 'Escape' && toggle(false));
 
 /* ---------- Enquiry ---------- */
 const form = $('#form'), out = $('#result'), send = $('#send'), LABEL = {name:'Name', email:'Email', company:'Company', country:'Country', category:'Product', quantity:'Quantity', port:'Delivery port or city', needed:'Needed by', message:'Brief', design:'Print design'};
-if (C.api) send.textContent = 'Send my enquiry';
+const target = C.api || (C.formKey && 'https://api.web3forms.com/submit');
+if (target) send.textContent = 'Send my enquiry';
+if (!C.api && C.formKey && $('#note')) $('#note').textContent = 'We use these details only to answer your enquiry. They reach us through Web3Forms, an email delivery service.';
 form.oninput = e => e.target.removeAttribute('aria-invalid');
 function fallback(d, lead) {
   const body = Object.entries(LABEL).filter(([k]) => d[k]).map(([k, l]) => `${l}: ${d[k]}`).join('\n');
@@ -176,13 +178,15 @@ form.onsubmit = async e => {
   bad.forEach(f => f.setAttribute('aria-invalid', 'true'));
   if (bad.length) { out.textContent = bad[0].id === 'f-email' && bad[0].value ? 'Please check the email address.' : bad[0].id === 'f-message' && bad[0].value ? 'Please add a little more detail to your brief.' : 'Please fill in the highlighted fields.'; bad[0].focus(); return; }
   const d = Object.fromEntries(new FormData(form)); if (saved) d.design = describe(saved);
-  if (!C.api) return fallback(d, `Not sent yet. Email this to ${C.email}:`);
+  if (!target) return fallback(d, `Not sent yet. Email this to ${C.email}:`);
+  if (d.website) return; // hidden field, filled only by bots
+  const body = C.api ? d : {...Object.fromEntries(Object.entries(LABEL).filter(([k]) => d[k]).map(([k, l]) => [k === 'email' ? 'email' : l, d[k]])), access_key:C.formKey, subject:`Website enquiry: ${d.category}`, from_name:'MDA website'};
   send.disabled = true; send.textContent = 'Sending…';
   try {
-    const r = await fetch(C.api, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(d)}), j = await r.json().catch(() => ({}));
-    if (!r.ok) throw new Error(j.error || 'The server did not accept it.');
-    form.reset(); $('#detach').onclick(); out.textContent = `Thank you. We have received your enquiry (number ${j.id}).`;
-  } catch (err) { fallback(d, `We could not send this. ${err.message} You can email it instead:`); }
+    const r = await fetch(target, {method:'POST', headers:{'Content-Type':'application/json', Accept:'application/json'}, body:JSON.stringify(body)}), j = await r.json().catch(() => ({}));
+    if (!r.ok || (!C.api && String(j.success) !== 'true')) throw new Error(C.api && j.error || 'The mail service did not accept it.');
+    form.reset(); $('#detach').onclick(); out.textContent = C.api ? `Thank you. We have received your enquiry (number ${j.id}).` : 'Thank you. Your enquiry has been sent to MDA Exporters LLP. We will reply by email.';
+  } catch (err) { fallback(d, `We could not send this. ${err.message.startsWith('The ') ? err.message : 'Please check your connection.'} You can email it instead:`); }
   send.disabled = false; send.textContent = 'Send my enquiry';
 };
 }
